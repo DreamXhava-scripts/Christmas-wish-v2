@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2025</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🎄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: url('https://png.pngtree.com/thumb_back/fw800/background/20241102/pngtree-a-santa-claus-riding-sleigh-with-reindeers-s-reindeer-journey-image_16493324.jpg') center/cover no-repeat;
+        opacity: 0.35;
+        z-index: -2;
+        pointer-events: none;
+    }
+
+    body {
+        background: #0a1b3d;
+        min-height: 100vh;
+        font-family: 'Poppins', sans-serif;
+        color: white;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .snow-container {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        pointer-events: none;
+        z-index: 1;
+    }
+    .snow {
+        position: absolute;
+        color: #e0f5ff;
+        font-size: clamp(16px, 4vw, 34px);
+        animation: fall linear infinite;
+        opacity: 0.9;
+        text-shadow: 0 0 12px rgba(150,220,255,0.8);
+    }
+    @keyframes fall {
+        0% { transform: translateY(-10vh); }
+        100% { transform: translateY(110vh); }
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,10,40,0.8);
+        backdrop-filter: blur(15px);
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        opacity: 1;
+        transition: opacity 0.6s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .popup-box {
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(25px);
+        border: 3px solid rgba(255,255,255,0.4);
+        border-radius: 40px;
+        padding: 50px 40px;
+        max-width: 90%;
+        text-align: center;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    }
+    .popup-box h2 {
+        font-family: 'Mountains of Christmas', cursive;
+        font-size: clamp(3rem, 10vw, 5.5rem);
+        background: linear-gradient(45deg, #ff1744, #ffd700, #00e676);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 20px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.6rem;
+        background: rgba(255,255,255,0.25);
+        color: white;
+        margin: 15px 0;
+        font-family: 'Poppins', sans-serif;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.7); font-style: italic; }
+    textarea { height: 160px; resize: none; }
+
+    .btn {
+        background: linear-gradient(45deg, #ff1744, #ffd700);
+        color: white;
+        border: none;
+        padding: 20px 80px;
+        border-radius: 50px;
+        font-size: 2rem;
+        cursor: pointer;
+        box-shadow: 0 15px 40px rgba(255,23,68,0.5);
+        transition: 0.3s;
+        margin: 20px 0;
+    }
+    .btn:hover { transform: scale(1.1) rotate(2deg); }
+
+    .main-container {
+        padding: 20px 15px 120px;
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+    }
+    .main {
+        z-index: 10;
+        text-align: center;
+        max-width: 800px;
+        width: 100%;
+        opacity: 0;
+        transition: opacity 1.5s ease-out;
+    }
+    .main.show { opacity: 1; }
+
+    .title {
+        font-family: 'Mountains of Christmas', cursive;
+        font-size: clamp(3rem, 9vw, 6rem);
+        background: linear-gradient(45deg, #ff1744, #ffd700, #00e676);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 20px;
+    }
+    .name-line {
+        font-size: clamp(2.4rem, 7vw, 4.8rem);
+        font-weight: 900;
+        text-shadow: 0 0 40px #ff1744, 0 0 80px #ff1744;
+        margin: 20px 0 40px;
+    }
+    .name-line .name {
+        color: white;
+        text-shadow: 0 0 30px #ff1744, 0 0 80px #ff1744;
+        animation: glow 3s infinite alternate;
+    }
+    @keyframes glow { from { filter: brightness(1); } to { filter: brightness(1.45); } }
+
+    .blessing {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255,255,255,0.3);
+        border-radius: 30px;
+        padding: 35px 25px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        font-size: clamp(1.2rem, 4vw, 1.8rem);
+        line-height: 1.6;
+        margin: 30px 0;
+    }
+
+    #makeOwnBtn {
+        background: linear-gradient(45deg, #ffd700, #ff1744);
+        margin: 30px 0;
+    }
+
+    #loadingPage {
+        color: #ffd700;
+        text-align: center;
+    }
+    .progress-container {
+        width: 80%;
+        max-width: 500px;
+        height: 20px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 30px auto;
+    }
+    .progress-bar {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #ff1744, #ffd700);
+    }
+    #countdown {
+        font-size: 1.6rem;
+        color: #ffdd99;
+        margin-top: 20px;
+    }
+
+    #successPage h2 {
+        font-family: 'Mountains of Christmas', cursive;
+        font-size: clamp(3rem, 10vw, 5.5rem);
+        background: linear-gradient(45deg, #ff1744, #ffd700, #00e676);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    #successPage p {
+        font-size: 1.8rem;
+        color: #ffdd99;
+        margin: 30px 0;
+    }
+
+    .buttons-container {
+        display: flex;
+        gap: 18px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    .share {
+        width: 45vw;
+        max-width: 200px;
+        height: 65px;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.4rem;
+        color: white;
+        text-decoration: none;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        transition: 0.3s;
+        position: relative;
+    }
+    .share:hover { transform: scale(1.08); }
+    .wa { background: #25D366; }
+    .copy { background: #8b5cf6; }
+    .copied-msg {
+        position: absolute;
+        top: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.8);
+        color: #0f0;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 1.1rem;
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="snow-container" id="snow"></div>
+
+<div class="overlay" id="namePopup">
+    <div class="popup-box">
+        <h2>Ho Ho Ho!</h2>
+        <p style="font-size:1.9rem;color:#ffdd99;">What's your name?</p>
+        <input id="recipientInput" type="text" placeholder="Type your name... (or be naughty)">
+        <button class="btn" id="enterBtn">Enter Magic!</button>
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="main hidden" id="greetingPage">
+        <div class="title">Merry Christmas 2025</div>
+        <div class="name-line">To <span class="name" id="recipientName">FRIEND</span>!</div>
+        <div class="blessing" id="blessingText">
+            May your Christmas be a season of love, laughter, and togetherness with those who make your world brighter. You are so loved and remembered today and always.<br><br>
+            Merry Christmas with all my heart!<br>
+            From <strong id="senderName">Santa Himself</strong>
+        </div>
+        <button class="btn" id="makeOwnBtn">Make your own greeting link</button>
+    </div>
+</div>
+
+<div class="overlay hidden" id="creationPage">
+    <div class="popup-box">
+        <h2>Create Your Wish!</h2>
+        <p style="font-size:1.8rem;color:#ffdd99;margin-bottom:20px;">From:</p>
+        <input id="fromInput" type="text" placeholder="Your name (editable)">
+
+        <p style="font-size:1.8rem;color:#ffdd99;margin:30px 0 10px;">Choose Wish:</p>
+        <label style="display:block;font-size:1.6rem;margin:15px 0;">
+            <input type="radio" name="wishType" value="random" checked> Random Wish
+        </label>
+        <label style="display:block;font-size:1.6rem;margin:15px 0;">
+            <input type="radio" name="wishType" value="custom"> Custom Wish
+        </label>
+        <textarea id="customWishText" placeholder="Type your heartfelt message..." class="hidden"></textarea>
+
+        <button class="btn" id="finishBtn">Finish making the wish</button>
+    </div>
+</div>
+
+<div class="overlay hidden" id="loadingPage">
+    <div class="popup-box">
+        <h2>Generating Magic...</h2>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="countdown">Please wait <span id="seconds">5</span> secs. Still generating the link...</p>
+    </div>
+</div>
+
+<div class="overlay hidden" id="successPage">
+    <div class="popup-box">
+        <h2>Your wish has been generated!</h2>
+        <p>Use the buttons below to share the link</p>
+        <div class="buttons-container">
+            <a id="waBtn" class="share wa" href="#">WhatsApp</a>
+            <a id="copyBtn" class="share copy" href="#">
+                Copy Link
+                <span class="copied-msg">Copied!</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const container = document.querySelector('.snow-container');
+    const flakes = ['❄️', '❅', '❆'];
+    for (let i = 0; i < 280; i++) {
+        const snow = document.createElement('div');
+        snow.classList.add('snow');
+        snow.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        snow.style.left = Math.random() * 100 + 'vw';
+        snow.style.animationDuration = 8 + Math.random() * 14 + 's';
+        snow.style.animationDelay = Math.random() * 10 + 's';
+        snow.style.top = `-${Math.random() * 100}vh`;
+        container.appendChild(snow);
+    }
+
+    const randomWishes = [
+        "May this Christmas wrap you in warmth and fill your heart with the kind of joy that only comes from being surrounded by the people you love most. May every moment sparkle with laughter, every hug feel like home, and every memory made become a treasure you carry forever. You are cherished beyond words, today and always.",
+        "Wishing you a Christmas that feels like a warm blanket on a cold night – full of comfort, peace, and the gentle reminder that you are never alone. May your days be filled with the light of love, your nights with sweet dreams, and your heart with the certainty that you are deeply, truly loved.",
+        "May the magic of Christmas touch every corner of your life with kindness, hope, and endless wonder. May you feel the love of those who care for you, the quiet strength of your own heart, and the promise that brighter days are always ahead. You are a gift to everyone who knows you.",
+        "This Christmas, may your soul be filled with the quiet joy of knowing you are seen, valued, and loved exactly as you are. May every candle lit remind you of the light you bring to others, and every snowflake falling remind you how beautifully unique and precious you are.",
+        "May your Christmas be the kind of beautiful that lingers in your heart long after the decorations are packed away. May you be surrounded by laughter that heals, love that holds you close, and the deep knowing that you matter more than words can ever say. You are so loved."
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const urlSender = decodeURIComponent(params.get('from') || "Santa Himself");
+    const urlMsg = decodeURIComponent(params.get('msg') || "");
+
+    let recipientName = "";
+    let senderNameForCreation = "";
+    let finalWish = "";
+    let shareURL = "";
+
+    async function shortenURL(longURL) {
+        try {
+            const res = await fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(longURL)}`);
+            if (res.ok) {
+                const short = await res.text();
+                if (short.startsWith('https://is.gd/')) return short.trim();
+            }
+        } catch (e) {}
+        return longURL;
+    }
+
+    document.getElementById("enterBtn").onclick = () => {
+        recipientName = document.getElementById("recipientInput").value.trim() || "Friend";
+        document.getElementById("recipientName").textContent = recipientName.toUpperCase();
+        document.getElementById("senderName").textContent = urlSender;
+
+        if (urlMsg) {
+            document.getElementById("blessingText").innerHTML = urlMsg.replace(/\n/g, '<br>') +
+                '<br><br>Merry Christmas with all my heart!<br>From <strong>' + urlSender + '</strong>';
+        }
+
+        document.getElementById("namePopup").classList.add("hidden");
+        document.getElementById("greetingPage").classList.remove("hidden");
+        document.getElementById("greetingPage").classList.add("show");
+
+        senderNameForCreation = recipientName;
+    };
+
+    document.getElementById("makeOwnBtn").onclick = () => {
+        document.getElementById("greetingPage").classList.add("hidden");
+        document.getElementById("fromInput").value = senderNameForCreation;
+        document.getElementById("customWishText").classList.add("hidden");
+        document.querySelector('input[value="random"]').checked = true;
+        document.getElementById("creationPage").classList.remove("hidden");
+    };
+
+    document.querySelectorAll('input[name="wishType"]').forEach(radio => {
+        radio.onchange = () => {
+            document.getElementById("customWishText").classList.toggle("hidden", radio.value !== "custom");
+        };
+    });
+
+    document.getElementById("finishBtn").onclick = async () => {
+        const fromName = document.getElementById("fromInput").value.trim() || "Someone Special";
+        const wishType = document.querySelector('input[name="wishType"]:checked').value;
+
+        if (wishType === "random") {
+            finalWish = randomWishes[Math.floor(Math.random() * randomWishes.length)];
+        } else {
+            finalWish = document.getElementById("customWishText").value.trim() || randomWishes[0];
+        }
+
+        const baseURL = location.href.split('?')[0];
+        const longURL = `${baseURL}?from=${encodeURIComponent(fromName)}&msg=${encodeURIComponent(finalWish)}`;
+
+        document.getElementById("creationPage").classList.add("hidden");
+        document.getElementById("loadingPage").classList.remove("hidden");
+
+        const minDisplay = 3000;
+        const maxDisplay = 10000;
+        const startTime = Date.now();
+
+        const shortenPromise = shortenURL(longURL);
+
+        const calculatedWait = Math.min(5000 + finalWish.length * 15, 10000);
+        let secondsLeft = Math.round(calculatedWait / 1000);
+
+        const countdownEl = document.getElementById("countdown");
+        countdownEl.innerHTML = `Please wait <span id="seconds">${secondsLeft}</span> secs. Still generating the link...`;
+
+        const countdownSpan = document.getElementById("seconds");
+        const progressBar = document.getElementById("progressBar");
+        progressBar.style.width = "0%";
+
+        const countdownInterval = setInterval(() => {
+            secondsLeft--;
+            countdownSpan.textContent = secondsLeft > 0 ? secondsLeft : 0;
+        }, 1000);
+
+        progressBar.style.transition = `width ${calculatedWait}ms linear`;
+        setTimeout(() => { progressBar.style.width = "100%"; }, 100);
+
+        shareURL = await shortenPromise;
+
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(minDisplay - elapsed, 0);
+        const finalWait = Math.min(Math.max(elapsed + remaining, minDisplay), maxDisplay);
+
+        setTimeout(() => {
+            clearInterval(countdownInterval);
+            document.getElementById("loadingPage").classList.add("hidden");
+            document.getElementById("successPage").classList.remove("hidden");
+
+            document.getElementById("waBtn").href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(
+                `Merry Christmas 2025! 🎄✨\n\n${fromName} sent you a magical wish!\n\nOpen here: ${shareURL}`
+            );
+
+            document.getElementById("copyBtn").onclick = (e) => {
+                e.preventDefault();
+                navigator.clipboard.writeText(shareURL).then(() => {
+                    const msg = document.querySelector(".copied-msg");
+                    msg.style.opacity = "1";
+                    setTimeout(() => msg.style.opacity = "0", 2000);
+                });
+            };
+        }, remaining);
+    };
+
+    document.getElementById("recipientInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") document.getElementById("enterBtn").click();
+    });
+</script>
+</body>
+</html>
